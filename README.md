@@ -2,7 +2,7 @@
 
 A Stremio addon that shows this season's and next season's anime from MyAnimeList. Click a title to open it like any other series. It needs no account and no API key.
 
-**Install:** open https://vojtechlahola.github.io/Stremio-MyAnimeList-Integration/ and click **Install in Stremio**.
+**Install:** open https://lahola.dev/Stremio-MyAnimeList-Integration/ and click **Install in Stremio**.
 
 In Stremio, go to **Discover** and pick **Anime**. "This Season" and "Next Season" also show on the home screen.
 

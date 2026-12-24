@@ -25,7 +25,7 @@
   <p>Then open Discover and pick Anime. The lists also show on your home screen.</p>
 </main>
 <script>
-  const url = new URL('manifest.json', location.href);
+  const url = new URL('manifest.json', location.href.replace(/^http:/, 'https:'));
   document.getElementById('link').textContent = url.href;
   document.getElementById('install').href = url.href.replace(/^https?:/, 'stremio:');
 </script>

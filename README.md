@@ -10,7 +10,7 @@ In Stremio, go to **Discover** and pick **Anime**. "This Season" and "Next Seaso
 
 Once a day, GitHub Actions builds the addon as plain JSON files and publishes them on GitHub Pages, so there is no server to run.
 
-- Season lists come from [Jikan](https://jikan.moe), a public MyAnimeList API.
+- Season lists come from [Tenrai](https://tenrai.org), a public MyAnimeList API.
 - [Fribb/anime-lists](https://github.com/Fribb/anime-lists) matches each title to its IMDb id, which opens the normal Stremio page.
 - Titles without a Stremio page yet, mostly upcoming ones, get a page from this addon.
 

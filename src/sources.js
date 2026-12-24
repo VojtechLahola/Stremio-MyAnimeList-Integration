@@ -1,16 +1,15 @@
 import { getJson } from './http.js';
 
-const JIKAN = 'https://api.jikan.moe/v4';
+const TENRAI = 'https://api.tenrai.org/v1';
 const ID_LIST = 'https://raw.githubusercontent.com/Fribb/anime-lists/master/anime-list-full.json';
 const CINEMETA = 'https://v3-cinemeta.strem.io';
 
-// Jikan is a public mirror of MyAnimeList that needs no API key.
-export async function fetchSeason({ year, season }, get = getJson, pause = 1100) {
+// Tenrai is a public MyAnimeList API that needs no key. It allows 4 requests a second.
+export async function fetchSeason({ year, season }, get = getJson, pause = 300) {
   const anime = [];
   for (let page = 1; ; page++) {
-    const body = await get(`${JIKAN}/seasons/${year}/${season}?sfw=true&page=${page}`);
+    const body = await get(`${TENRAI}/seasons/${year}/${season}?sfw=true&limit=100&page=${page}`);
     anime.push(...(body?.data ?? []));
-    // Jikan allows 60 requests a minute.
     await new Promise((resolve) => setTimeout(resolve, pause));
     if (!body?.pagination?.has_next_page) return anime;
   }

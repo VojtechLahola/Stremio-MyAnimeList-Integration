@@ -13,7 +13,7 @@ export async function getJson(url, { tries = 5, wait = 2000 } = {}) {
       const retryAfter = Number(res.headers.get('retry-after'));
       if (retryAfter) delay = Math.min(retryAfter, 120) * 1000;
     } catch (err) {
-      problem = err.cause?.code ?? err.message;
+      problem = err.cause?.message || err.message;
     }
     if (attempt === tries) throw new Error(`${url} failed: ${problem}`);
     await sleep(delay);

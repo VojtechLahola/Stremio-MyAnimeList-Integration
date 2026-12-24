@@ -36,7 +36,13 @@ for (const [catalog, season] of [
 
   const entries = await mapLimit(anime, 6, async (a) => {
     const known = ids.get(a.mal_id);
-    const found = await findInStremio(known?.imdb ?? [], a.type === 'Movie');
+    const isMovie = a.type === 'Movie';
+    const imdb = known?.imdb ?? [];
+    const found = await findInStremio(imdb, isMovie).catch((err) => {
+      // One broken lookup should not stop the daily update, so trust the id list for this title.
+      console.warn(err.message);
+      return { id: imdb[0], type: isMovie ? 'movie' : 'series' };
+    });
     return { anime: a, preview: toPreview(a, known, found, label) };
   });
 

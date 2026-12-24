@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seasonal Anime for Stremio</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; padding: 24px; box-sizing: border-box;
+    background: #14121f; color: #f2f0fa; font: 17px/1.6 system-ui, sans-serif; }
+  main { max-width: 34rem; }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 .5rem; }
+  p { color: #c3bfd6; }
+  a.install { display: inline-block; margin: .75rem 0; padding: .8rem 1.6rem; border-radius: 8px;
+    background: #7b5bf5; color: #fff; font-weight: 600; text-decoration: none; }
+  a.install:hover { background: #8d70f8; }
+  code { display: block; padding: .7rem .9rem; border-radius: 8px; background: #211e30; color: #f2f0fa;
+    overflow-wrap: anywhere; user-select: all; }
+</style>
+<main>
+  <h1>Seasonal Anime for Stremio</h1>
+  <p>See this season's and next season's anime in Stremio, and click a title to open it. No account or key needed.</p>
+  <a class="install" id="install" href="manifest.json">Install in Stremio</a>
+  <p>If the button does nothing, paste this link into the search box on Stremio's Addons page:</p>
+  <code id="link">manifest.json</code>
+  <p>Then open Discover and pick Anime. The lists also show on your home screen.</p>
+</main>
+<script>
+  const url = new URL('manifest.json', location.href);
+  document.getElementById('link').textContent = url.href;
+  document.getElementById('install').href = url.href.replace(/^https?:/, 'stremio:');
+</script>
+</html>

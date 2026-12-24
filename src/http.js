@@ -1,0 +1,18 @@
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Returns parsed JSON, or null when the server says the item does not exist.
+export async function getJson(url, { tries = 5, wait = 2000 } = {}) {
+  for (let attempt = 1; ; attempt++) {
+    let problem;
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(60_000) });
+      if (res.ok) return await res.json();
+      if (res.status === 404) return null;
+      problem = `HTTP ${res.status}`;
+    } catch (err) {
+      problem = err.cause?.code ?? err.message;
+    }
+    if (attempt === tries) throw new Error(`${url} failed: ${problem}`);
+    await sleep(wait * attempt);
+  }
+}
